@@ -1,0 +1,105 @@
+# --- BEGIN Kiro Power MCP Migration (2026-02-15T07:42:26Z) ---
+# Source: /home/ubuntu/.kiro/powers/installed/*/mcp.json
+# Policy: installed mcp + shared docs copied from repos/<power>/shared when present
+
+[mcp_servers.kiro_aws_agentcore__agentcore_mcp_server]
+enabled = false
+command = "uvx"
+args = ["awslabs.amazon-bedrock-agentcore-mcp-server@latest"]
+
+[mcp_servers.kiro_aws_healthomics__aws_healthomics]
+enabled = false
+command = "uvx"
+args = ["awslabs.aws-healthomics-mcp-server@latest"]
+env = {HEALTHOMICS_DEFAULT_MAX_RESULTS = "100"}
+startup_timeout_sec = 300
+
+[mcp_servers.kiro_aws_infrastructure_as_code__awslabsaws_iac_mcp_server]
+enabled = false
+command = "uvx"
+args = ["awslabs.aws-iac-mcp-server@latest"]
+env = {AWS_PROFILE = "your-named-profile", FASTMCP_LOG_LEVEL = "ERROR"}
+
+[mcp_servers.kiro_cloud_architect__awspricing]
+enabled = false
+command = "uvx"
+args = ["awslabs.aws-pricing-mcp-server@latest"]
+env = {FASTMCP_LOG_LEVEL = "ERROR"}
+startup_timeout_sec = 120
+
+[mcp_servers.kiro_cloud_architect__awsknowledge]
+enabled = false
+url = "https://knowledge-mcp.global.api.aws"
+
+[mcp_servers.kiro_cloud_architect__awsapi]
+enabled = false
+command = "uvx"
+args = ["awslabs.aws-api-mcp-server@latest"]
+env = {AWS_REGION = "us-east-2"}
+
+[mcp_servers.kiro_cloud_architect__context7]
+enabled = false
+command = "npx"
+args = ["-y", "@upstash/context7-mcp"]
+startup_timeout_sec = 120
+
+[mcp_servers.kiro_cloud_architect__fetch]
+enabled = false
+command = "uvx"
+args = ["mcp-server-fetch"]
+
+[mcp_servers.kiro_ecs_express_power__aws_api]
+enabled = false
+command = "uvx"
+args = ["awslabs.aws-api-mcp-server@latest"]
+env = {AWS_API_MCP_PROFILE_NAME = "default"}
+
+[mcp_servers.kiro_figma__figma]
+enabled = false
+url = "https://mcp.figma.com/mcp"
+
+[mcp_servers.kiro_postman__postman]
+enabled = false
+url = "https://mcp.postman.com/minimal"
+headers = {Authorization = "Bearer ${POSTMAN_API_KEY}"}
+
+[mcp_servers.kiro_saas_builder__fetch]
+enabled = false
+command = "uvx"
+args = ["mcp-server-fetch"]
+
+[mcp_servers.kiro_saas_builder__aws_knowledge_mcp_server]
+enabled = false
+url = "https://knowledge-mcp.global.api.aws"
+
+[mcp_servers.kiro_saas_builder__awslabsdynamodb_mcp_server]
+enabled = false
+command = "uvx"
+args = ["awslabs.dynamodb-mcp-server@latest"]
+env = {FASTMCP_LOG_LEVEL = "ERROR"}
+
+[mcp_servers.kiro_saas_builder__awslabsaws_serverless_mcp]
+enabled = false
+command = "uvx"
+args = ["awslabs.aws-serverless-mcp-server@latest"]
+env = {AWS_PROFILE = "<PROFILE>", AWS_REGION = "<REGION>", FASTMCP_LOG_LEVEL = "ERROR"}
+
+[mcp_servers.kiro_strands__strands_agents]
+enabled = false
+command = "uvx"
+args = ["strands-agents-mcp-server"]
+env = {FASTMCP_LOG_LEVEL = "INFO"}
+
+[mcp_servers.kiro_supabase_hosted__supabase]
+enabled = false
+url = "https://mcp.supabase.com/mcp"
+
+[mcp_servers.kiro_supabase_local__supabase]
+enabled = false
+url = "http://127.0.0.1:54321/mcp"
+
+[mcp_servers.kiro_terraform__terraform]
+enabled = false
+command = "docker"
+args = ["run", "-i", "--rm", "hashicorp/terraform-mcp-server"]
+# --- END Kiro Power MCP Migration ---
