@@ -1,7 +1,3 @@
-# --- BEGIN Kiro Power MCP Migration (2026-02-15T07:42:26Z) ---
-# Source: /home/ubuntu/.kiro/powers/installed/*/mcp.json
-# Policy: installed mcp + shared docs copied from repos/<power>/shared when present
-
 [mcp_servers.kiro_aws_agentcore__agentcore_mcp_server]
 enabled = false
 command = "uvx"
@@ -102,4 +98,3 @@ url = "http://127.0.0.1:54321/mcp"
 enabled = false
 command = "docker"
 args = ["run", "-i", "--rm", "hashicorp/terraform-mcp-server"]
-# --- END Kiro Power MCP Migration ---
